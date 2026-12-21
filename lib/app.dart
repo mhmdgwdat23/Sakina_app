@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sakina/features/prayer/Presentaion/Views/home_view.dart';
+import 'package:sakina/features/home/Presentaion/Views/home_view.dart';
 
 class Sakina extends StatelessWidget {
   const Sakina({super.key});
@@ -7,9 +7,11 @@ class Sakina extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Sakina',
       theme: ThemeData(
         brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xff121A15),
         //colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)
       ),
       home: const HomeView(),
