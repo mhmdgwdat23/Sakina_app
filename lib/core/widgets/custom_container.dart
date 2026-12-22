@@ -5,11 +5,11 @@ class CustomContainer extends StatelessWidget {
     super.key,
     this.height = 0,
     this.width = 0,
-    required this.backcolor,
-    required this.child,
-    required this.radius,
+    this.backcolor = Colors.transparent,
+    this.child = const Text(''),
+    this.radius = 0,
     this.margin = EdgeInsets.zero,
-    this.padding = .zero,
+    this.padding = EdgeInsets.zero,
   });
   final double height;
   final EdgeInsets margin;

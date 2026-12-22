@@ -67,9 +67,7 @@ class OnboardingView extends StatelessWidget {
                 child: CustomButton(
                   text: '<--- إبدأ',
                   buttonSize: Size(120, 60),
-                  onPressed: () {
-                    // Navigate to the next screen
-                  },
+                  onPressed: () {},
                   color: Color(0xff1B201C),
                 ),
               ),
