@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sakina/features/home/Presentaion/Views/home_view.dart';
+// import 'package:sakina/features/home/Presentaion/Views/home_view.dart';
+import 'package:sakina/features/onboarding/presentation/views/onboarding_view.dart';
 
 class Sakina extends StatelessWidget {
   const Sakina({super.key});
@@ -14,7 +15,7 @@ class Sakina extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xff121A15),
         //colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)
       ),
-      home: const HomeView(),
+      home: const OnboardingView(),
     );
   }
 }
