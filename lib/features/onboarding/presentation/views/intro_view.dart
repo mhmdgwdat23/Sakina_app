@@ -69,6 +69,11 @@ class IntroView extends StatelessWidget {
                 bottom: 25,
                 left: 150,
                 child: CustomButton(
+                  textStyle: TextStyle(
+                    fontSize: 16,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                   text: '<--- إبدأ',
                   buttonSize: Size(120, 60),
                   onPressed: () {

@@ -7,8 +7,10 @@ class CustomButton extends StatelessWidget {
     required this.onPressed,
     super.key,
     required this.color,
+    required this.textStyle,
   });
   final String text;
+  final TextStyle textStyle;
   final Size buttonSize;
   final VoidCallback? onPressed;
   final Color color;
@@ -18,21 +20,14 @@ class CustomButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         minimumSize: buttonSize,
         elevation: 35,
-        backgroundColor: Color(0xff1B201C),
+        backgroundColor: color,
         shape: RoundedRectangleBorder(
           side: BorderSide(color: Color(0xff9BB8A0), width: 1),
           borderRadius: BorderRadius.circular(20),
         ),
       ),
       onPressed: onPressed,
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 16,
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
+      child: Text(text, style: textStyle),
     );
   }
 }

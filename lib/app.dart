@@ -19,6 +19,9 @@ class Sakina extends StatelessWidget {
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xff121A15),
+        textTheme: TextTheme(
+          titleSmall: TextStyle(color: Color(0xffB4B9B2), fontSize: 15),
+        ),
         //colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)
       ),
       //home: const WelcomeView(),

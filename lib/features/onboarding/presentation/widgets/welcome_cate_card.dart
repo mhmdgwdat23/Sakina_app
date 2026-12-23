@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-class CustomWelcomeCard extends StatelessWidget {
-  const CustomWelcomeCard({
+class CustomCardLisTile extends StatelessWidget {
+  const CustomCardLisTile({
     super.key,
     required this.title,
     required this.subTitle,

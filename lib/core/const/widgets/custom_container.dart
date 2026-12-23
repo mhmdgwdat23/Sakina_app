@@ -3,21 +3,23 @@ import 'package:material_ui/material_ui.dart';
 class CustomContainer extends StatelessWidget {
   const CustomContainer({
     super.key,
-    this.height = 0,
-    this.width = 0,
-    this.backcolor = Colors.transparent,
-    this.child = const Text(''),
+    this.height,
+    this.width,
+    this.backcolor,
+    this.child,
     this.radius = 0,
-    this.margin = EdgeInsets.zero,
-    this.padding = EdgeInsets.zero,
+    this.margin,
+    this.padding,
+    this.bordercolor = const Color(0xFF000000),
   });
-  final double height;
-  final EdgeInsets margin;
-  final EdgeInsets padding;
-  final double width;
+  final double? height;
+  final EdgeInsets? margin;
+  final EdgeInsets? padding;
+  final double? width;
   final double radius;
-  final Color backcolor;
-  final Widget child;
+  final Color? backcolor;
+  final Color bordercolor;
+  final Widget? child;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -28,6 +30,7 @@ class CustomContainer extends StatelessWidget {
       decoration: BoxDecoration(
         color: backcolor,
         borderRadius: BorderRadius.circular(radius),
+        border: Border.all(color: bordercolor),
       ),
       child: child,
     );

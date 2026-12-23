@@ -12,6 +12,11 @@ class CustomWelcomeAppBar extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         CustomButton(
+          textStyle: TextStyle(
+            fontSize: 16,
+            color: Colors.white,
+            fontWeight: FontWeight.bold,
+          ),
           text: 'تخطي',
           onPressed: () {
             showAboutDialog(

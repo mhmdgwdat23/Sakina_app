@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/const/widgets/custom_button.dart';
+import 'package:sakina/features/onboarding/presentation/views/location_view.dart';
 import 'package:sakina/features/onboarding/presentation/widgets/welcome_app_bar.dart';
 import 'package:sakina/features/onboarding/presentation/widgets/welcome_cate_card.dart';
 
@@ -43,26 +44,33 @@ class WelcomeView extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            CustomWelcomeCard(
+            CustomCardLisTile(
               title: "مواقيت الصلاة والأذان",
               subTitle: "توقيت دقيق حسب موقعك مع عدّاد هادئ للصلاة القادمة وتنبيهات لطيفة",
               trailingChild: Image.asset('assets/onBoard/welcome/time.png'),
             ),
-            CustomWelcomeCard(
+            CustomCardLisTile(
               title: " الأذكار والأدعية القرآنية",
               subTitle: "أذكار الصباح والمساء وبعد الصلاة مع مسبحة رقمية وجوامع الدعاء.",
               trailingChild: Image.asset('assets/onBoard/welcome/zikr.png'),
             ),
-            CustomWelcomeCard(
+            CustomCardLisTile(
               title: "القبلة وتذكير الصلوات",
               subTitle: " بوصلة دقيقة لاتجاه الكعبة المشرفة وتذكيرات لطيفة للصلاة على النبي ﷺ.",
               trailingChild: Image.asset('assets/onBoard/welcome/kibla.png'),
             ),
             Spacer(),
             CustomButton(
+              textStyle: TextStyle(
+                fontSize: 16,
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
               text: "<--   متابعه لتحديد موقعك",
               buttonSize: Size(.maxFinite, 54),
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).pushNamed(LocationView.id);
+              },
               color: Color(0xff2D4232),
             ),
           ],
