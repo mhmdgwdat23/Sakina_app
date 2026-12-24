@@ -10,7 +10,7 @@ class CustomContainer extends StatelessWidget {
     this.radius = 0,
     this.margin,
     this.padding,
-    this.bordercolor = const Color(0xFF000000),
+    this.bordercolor = Colors.transparent,
   });
   final double? height;
   final EdgeInsets? margin;

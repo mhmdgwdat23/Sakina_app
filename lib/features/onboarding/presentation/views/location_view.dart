@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/const/widgets/custom_button.dart';
 import 'package:sakina/features/home/Presentaion/Views/home_view.dart';
+// import 'package:sakina/features/onboarding/Data/sugested_country_list.dart';
+import 'package:sakina/features/onboarding/Domain/get_suggested_list.dart';
 import 'package:sakina/features/onboarding/presentation/widgets/bar_location_view.dart';
 import 'package:sakina/features/onboarding/presentation/widgets/countery_search_field.dart';
 import 'package:sakina/features/onboarding/presentation/widgets/locatin_detect_card.dart';
@@ -39,7 +41,9 @@ class LocationView extends StatelessWidget {
             const SizedBox(height: 20),
             const SearchCountryField(),
             const SizedBox(height: 12),
-            const SuggestedCountryContainer(),
+            SuggestedCountryContainer(
+              suggestedList: GetSuggestedList.getCityList(),
+            ),
             SizedBox(height: 80),
             CustomButton(
               text: " 😎 اعتماد الموقع والدخول",
