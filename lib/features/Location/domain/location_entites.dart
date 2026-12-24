@@ -1,10 +1,10 @@
-class CityLocatedModel {
+class CityLocatedEntity {
   String? cityName;
   String? countryName;
   double? longtute;
   double? latitute;
   String? timeSystemCalcu;
-  CityLocatedModel({
+  CityLocatedEntity({
     required this.cityName,
     required this.countryName,
     required this.longtute,

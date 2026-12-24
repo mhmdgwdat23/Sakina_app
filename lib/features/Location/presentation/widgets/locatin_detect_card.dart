@@ -3,8 +3,8 @@ import 'package:sakina/core/const/widgets/custom_button.dart';
 import 'package:sakina/core/const/widgets/custom_container.dart';
 
 class LocationDetectCard extends StatelessWidget {
-  const new({super.key});
-
+  const new({super.key, required this.onpressed});
+  final void Function() onpressed;
   @override
   Widget build(BuildContext context) {
     return CustomContainer(
@@ -31,7 +31,7 @@ class LocationDetectCard extends StatelessWidget {
           ),
           text: "تحديد",
           buttonSize: Size(62, 42),
-          onPressed: () {},
+          onPressed: onpressed,
           color: Color(0xff2D4232),
         ),
         trailing: Image.asset("assets/onBoard/location/Background.png"),

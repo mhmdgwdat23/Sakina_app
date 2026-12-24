@@ -1,4 +1,4 @@
-import 'package:sakina/features/onboarding/Data/location_countery_model.dart';
+import 'package:sakina/features/Location/Data/model/location_countery_model.dart';
 
 final List<CityLocatedModel> suggestedCity = [
   CityLocatedModel(

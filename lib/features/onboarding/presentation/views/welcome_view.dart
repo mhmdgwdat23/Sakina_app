@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/const/widgets/custom_button.dart';
-import 'package:sakina/features/onboarding/presentation/views/location_view.dart';
+import 'package:sakina/features/Location/presentation/views/location_view.dart';
 import 'package:sakina/features/onboarding/presentation/widgets/welcome_app_bar.dart';
 import 'package:sakina/features/onboarding/presentation/widgets/welcome_cate_card.dart';
 

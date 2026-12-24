@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/const/widgets/custom_container.dart';
-import 'package:sakina/features/onboarding/Data/location_countery_model.dart';
+import 'package:sakina/features/Location/Data/model/location_countery_model.dart';
 
 class SuggestedCountryContainer extends StatefulWidget {
   const SuggestedCountryContainer({super.key, required this.suggestedList});
@@ -33,7 +33,8 @@ class _SuggestedCountryContainerState extends State<SuggestedCountryContainer> {
               isSelected = _selectedindex == index;
               return Column(
                 children: [
-                  ListTile(
+                  RadioListTile<int>(
+                    value: index,
                     shape: RoundedRectangleBorder(
                       borderRadius: .only(
                         topLeft: Radius.circular((index == 0) ? 16 : 0),
@@ -61,19 +62,6 @@ class _SuggestedCountryContainerState extends State<SuggestedCountryContainer> {
                         color: Theme.of(context).textTheme.titleSmall!.color,
                       ),
                     ),
-                    leading: isSelected
-                        ? CustomContainer(
-                            height: 18.75,
-                            width: 18.75,
-                            backcolor: Color(0xff9BB8A0),
-                            radius: 999,
-                            child: Icon(
-                              Icons.check,
-                              size: 15,
-                              color: Colors.black,
-                            ),
-                          )
-                        : Radio(value: index, toggleable: true),
                   ),
                   (index != widget.suggestedList.length - 1)
                       ? Divider(height: 2, color: Color(0xff2D4232))
