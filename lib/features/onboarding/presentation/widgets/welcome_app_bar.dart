@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/const/widgets/custom_button.dart';
 import 'package:sakina/core/const/widgets/custom_container.dart';
+import 'package:sakina/core/const/widgets/custom_dialog.dart';
 import 'package:sakina/features/home/Presentaion/Views/home_view.dart';
 
 class CustomWelcomeAppBar extends StatelessWidget {
@@ -12,26 +13,31 @@ class CustomWelcomeAppBar extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         CustomButton(
-          textStyle: TextStyle(
-            fontSize: 16,
-            color: Colors.white,
-            fontWeight: FontWeight.bold,
-          ),
+          textStyle: Theme.of(context).textTheme.titleSmall!,
           text: 'تخطي',
           onPressed: () {
-            showAboutDialog(
-              context: (context),
-              applicationIcon: IconButton(
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  Navigator.of(context).popAndPushNamed(HomeView.id);
-                },
-                icon: Icon(Icons.check),
-              ),
+            showDialog(
+              context: context,
+              builder: (context) {
+                return CustomAllertDialog(
+                  applicationName: "تنبيه",
+                  applicationtitle: "هل تريد تخطى تحديد الموقع",
+                  applicationButtonAllowedName: "نعم",
+                  applicationButtonAllowedOnPressed: () {
+                    Navigator.of(context).pop();
+                    Navigator.of(context)
+                        .pushNamedAndRemoveUntil(HomeView.id, (_) => false);
+                  },
+                  applicationtButtonrejectedName: "لا",
+                  applicationButtonrejectedOnPressed: () {
+                    Navigator.of(context).pop();
+                  },
+                );
+              },
             );
           },
           color: Colors.transparent,
-          buttonSize: Size(50, 30),
+          buttonSize: Size(52, 32),
         ),
 
         Row(

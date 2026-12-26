@@ -15,31 +15,23 @@ class CustomCardLisTile extends StatelessWidget {
     return Card(
       //borderOnForeground: false,
       margin: .symmetric(vertical: 7),
-      elevation: 8,
+      elevation: 5,
       color: Color(0xff1B201C),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16.0),
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
         child: ListTile(
           title: Padding(
-            padding: EdgeInsetsGeometry.symmetric(vertical: 10),
+            padding: EdgeInsetsGeometry.symmetric(vertical: 8),
             child: Text(
               title,
               textDirection: TextDirection.rtl,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-                color: Color(0xff9BB8A0),
-              ),
+              style: Theme.of(context).textTheme.bodyMedium,
             ),
           ),
           subtitle: Text(
             subTitle,
             textDirection: TextDirection.rtl,
-            style: TextStyle(
-              fontSize: 12,
-              //fontWeight: FontWeight.bold,
-              color: Color(0xffB4B9B2),
-            ),
+            style: Theme.of(context).textTheme.titleSmall,
           ),
           trailing: SizedBox(height: 44, width: 44, child: trailingChild),
         ),

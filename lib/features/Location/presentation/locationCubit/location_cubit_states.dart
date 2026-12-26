@@ -4,4 +4,5 @@ enum LocationStatus {
   loading,
   permissionGranted,
   permissionDenied,
+  permissionNotDetermine,
 }

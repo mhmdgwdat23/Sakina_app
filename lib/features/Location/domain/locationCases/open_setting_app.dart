@@ -5,6 +5,6 @@ class OpenSettingAppUseCase {
 
   new({required this._locationRepo});
   Future<bool> OpenSettingApp() async {
-    return await _locationRepo.openAppSettings();
+    return await _locationRepo.openLocationSettings();
   }
 }

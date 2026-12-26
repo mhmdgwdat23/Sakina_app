@@ -23,8 +23,8 @@ class LocationRepoImpl implements LocationRepo {
   }
 
   @override
-  Future<bool> openAppSettings() async {
-    return await Geolocator.openAppSettings();
+  Future<bool> openLocationSettings() async {
+    return await Geolocator.openLocationSettings();
   }
 
   // Future<bool> requestLocationPermission() async {

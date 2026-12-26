@@ -3,5 +3,5 @@ class LocationRepo {
   requestPermission() {}
   checkserviceEnabled() {}
   getCurrentPosition() {}
-  openAppSettings() {}
+  openLocationSettings() {}
 }

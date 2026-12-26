@@ -18,10 +18,16 @@ class LocationCubit extends Cubit<LocationStatus> {
       emit(LocationStatus.closed);
       return false;
     }
-    emit(LocationStatus.loading);
     var permission = await CheckLocationPermmisionUseCase(
       locationRepo: _locationRepo,
     ).getCheckLocationPermission();
+    //emit(LocationStatus.loading);
+
+    if (permission == LocationPermission.unableToDetermine) {
+      emit(LocationStatus.permissionNotDetermine);
+      return false;
+    }
+
     if (permission == LocationPermission.denied) {
       permission = await LocationPermmisionUseCase(locationRepo: _locationRepo)
           .requestLocationPermission();
@@ -37,7 +43,7 @@ class LocationCubit extends Cubit<LocationStatus> {
   }
 
   Future<bool> openAppSettings() async {
-    return await _locationRepo.openAppSettings();
+    return await _locationRepo.openLocationSettings();
   }
 
   getCurrentLocation() async {

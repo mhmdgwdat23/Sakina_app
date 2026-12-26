@@ -16,49 +16,44 @@ class LocationView extends StatelessWidget {
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.all(20.0),
-        child: Column(
-          crossAxisAlignment: .start,
-          textDirection: .rtl,
-          children: [
-            const CustomLocationBar(),
-            const SizedBox(height: 8),
-            Text(
-              "تحديد موقعك",
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Color(0xffffffff),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: .start,
+            textDirection: .rtl,
+            children: [
+              const CustomLocationBar(),
+              const SizedBox(height: 10),
+              Text("تحديد موقعك", style: Theme.of(context).textTheme.bodyLarge),
+              const SizedBox(height: 9),
+              Text(
+                "نستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة في مدينتك.",
+                textDirection: TextDirection.rtl,
+                style: Theme.of(context).textTheme.titleSmall,
               ),
-            ),
-            const SizedBox(height: 9),
-            Text(
-              "نستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة في مدينتك.",
-              textDirection: TextDirection.rtl,
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-            const SizedBox(height: 20),
-            LocationDetectCard(
-              onpressed: () {
-                showCustomDialogOfLocation(context);
-              },
-            ),
-            const SizedBox(height: 20),
-            const SearchCountryField(),
-            const SizedBox(height: 12),
-            SuggestedCountryContainer(
-              suggestedList: GetSuggestedList.getCityList(),
-            ),
-            SizedBox(height: 80),
-            CustomButton(
-              text: " 😎 اعتماد الموقع والدخول",
-              buttonSize: Size(.maxFinite, 66),
-              onPressed: () {
-                Navigator.of(context).pushNamed(HomeView.id);
-              },
-              color: Color(0xff2D4232),
-              textStyle: TextStyle(fontSize: 15, color: Color(0xffffffff)),
-            ),
-          ],
+              const SizedBox(height: 20),
+              LocationDetectCard(
+                onpressed: () {
+                  showCustomDialogOfLocation(context);
+                },
+              ),
+              const SizedBox(height: 20),
+              const SearchCountryField(),
+              const SizedBox(height: 12),
+              SuggestedCountryContainer(
+                suggestedList: GetSuggestedList.getCityList(),
+              ),
+              SizedBox(height: 80),
+              CustomButton(
+                text: " 😎 اعتماد الموقع والدخول",
+                buttonSize: Size(.maxFinite, 66),
+                onPressed: () {
+                  Navigator.of(context).pushNamed(HomeView.id);
+                },
+                color: Color(0xff2D4232),
+                textStyle: TextStyle(fontSize: 15, color: Color(0xffffffff)),
+              ),
+            ],
+          ),
         ),
       ),
     );
