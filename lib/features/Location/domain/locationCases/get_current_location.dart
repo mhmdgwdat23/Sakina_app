@@ -6,6 +6,6 @@ class GetCurrentLocationUseCase {
 
   new({required this._locationRepo});
   Future<Position> getCurrentLocation() async {
-    return await _locationRepo.getCurrentPosition();
+    return await _locationRepo.getCurrentLocation();
   }
 }

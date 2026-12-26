@@ -2,6 +2,11 @@ class LocationRepo {
   checkPermission() {}
   requestPermission() {}
   checkserviceEnabled() {}
-  getCurrentPosition() {}
   openLocationSettings() {}
+  openSettingsApp() {}
+  getCurrentLocation() {}
+  getDetailsofCurrentLocation({
+    required double longitude,
+    required double latitude,
+  }) {}
 }

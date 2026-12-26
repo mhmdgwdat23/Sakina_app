@@ -6,14 +6,15 @@ import 'package:sakina/features/Location/presentation/locationCubit/location_cub
 import 'package:sakina/features/Location/presentation/locationCubit/location_cubit_states.dart';
 import 'package:sakina/features/home/Presentaion/Views/home_view.dart';
 
-Future<void> showCustomDialogOfLocation(BuildContext context) {
+Future<void> showCustomDialogOfLocation(BuildContext context) async {
   context.read<LocationCubit>().requestLocationPermission();
-  return showDialog(
+  showDialog(
     context: context,
     builder: (context) {
-      return BlocBuilder<LocationCubit, LocationStatus>(
+      return BlocConsumer<LocationCubit, LocationStatus>(
+        listener: (context, state) => 0,
         builder: (context, state) {
-          if (state == LocationStatus.closed) {
+          if (state is LocationClosedStatus) {
             return SizedBox(
               height: 100,
               child: CustomAllertDialog(
@@ -21,7 +22,7 @@ Future<void> showCustomDialogOfLocation(BuildContext context) {
                 applicationtitle: "خدمه تحديد الموقع مغلقه قم بتفعيلها",
                 applicationButtonAllowedName: "فتح الاعدادات",
                 applicationButtonAllowedOnPressed: () {
-                  context.read<LocationCubit>().openAppSettings();
+                  context.read<LocationCubit>().openLocationSettings();
                 },
                 applicationButtonrejectedOnPressed: () {
                   Navigator.of(context).pop();
@@ -30,8 +31,17 @@ Future<void> showCustomDialogOfLocation(BuildContext context) {
               ),
             );
           }
-
-          if (state == LocationStatus.permissionDenied) {
+          if (state is LocationloadingStatus) {
+            return Dialog(
+              alignment: .topCenter,
+              child: SizedBox(
+                height: 50,
+                width: 50,
+                child: CircularProgressIndicator(padding: .all(20)),
+              ),
+            );
+          }
+          if (state is LocationPermissionDenyedStatus) {
             return Dialog(
               child: Column(
                 children: [
@@ -42,7 +52,9 @@ Future<void> showCustomDialogOfLocation(BuildContext context) {
                     text: "الذهاب الى الاعدادات",
                     buttonSize: Size(.maxFinite, 80),
                     onPressed: () async {
-                      context.read<LocationCubit>().openAppSettings();
+                      await context
+                          .read<LocationCubit>()
+                          .openLocationSettings();
                     },
                     color: Colors.blue,
                     textStyle: TextStyle(color: Colors.white, fontSize: 15),
@@ -50,13 +62,26 @@ Future<void> showCustomDialogOfLocation(BuildContext context) {
                 ],
               ),
             );
-          } else {
-            Navigator.of(context).pop();
-            Navigator.of(context)
-                .pushNamedAndRemoveUntil(HomeView.id, (_) => false);
-            print("permissiom granded");
           }
-          return SizedBox();
+          if (state is LocationErrorStatus) {
+            return SizedBox(
+              height: 100,
+              width: .maxFinite,
+              child: Dialog(alignment: .topCenter, child: Text(state.error)),
+            );
+          }
+          if (state is LocationPermissionGrantedStatus) {
+            print("\n granded \n");
+            context.read<LocationCubit>().getLocationDetails();
+            return Container();
+          }
+          if (state is Locationdetails) {
+            Future.delayed(Duration(seconds: 2)).then((_) {
+              Navigator.of(context)
+                  .pushNamedAndRemoveUntil(HomeView.id, (route) => false);
+            });
+          }
+          return Container();
         },
       );
     },

@@ -9,7 +9,12 @@ class HomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(children: const [CustomAppBar(), PrayerTimeContainer()]),
+      body: Column(
+        children: const [
+          Flexible(child: CustomAppBar()),
+          Expanded(child: PrayerTimeContainer()),
+        ],
+      ),
     );
   }
 }

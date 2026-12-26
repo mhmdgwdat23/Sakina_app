@@ -7,47 +7,81 @@ import 'package:sakina/features/Location/domain/location_repo.dart';
 import 'package:sakina/features/Location/presentation/locationCubit/location_cubit_states.dart';
 
 class LocationCubit extends Cubit<LocationStatus> {
-  LocationCubit({required this._locationRepo}) : super(LocationStatus.initial);
+  LocationCubit({required this._locationRepo}) : super(LocationinitialStatus());
   final LocationRepo _locationRepo;
 
-  Future<bool> requestLocationPermission() async {
-    bool servises = await CheckServisesEnabledUseCase(
-      locationRepo: _locationRepo,
-    ).checkServisesEnabled();
-    if (!servises) {
-      emit(LocationStatus.closed);
-      return false;
-    }
-    var permission = await CheckLocationPermmisionUseCase(
-      locationRepo: _locationRepo,
-    ).getCheckLocationPermission();
-    //emit(LocationStatus.loading);
+  Future<void> requestLocationPermission() async {
+    try {
+      bool servises = await CheckServisesEnabledUseCase(
+        locationRepo: _locationRepo,
+      ).checkServisesEnabled();
+      if (!servises) {
+        emit(LocationClosedStatus());
+        return;
+      }
+      var permission = await CheckLocationPermmisionUseCase(
+        locationRepo: _locationRepo,
+      ).getCheckLocationPermission();
+      emit(LocationloadingStatus());
 
-    if (permission == LocationPermission.unableToDetermine) {
-      emit(LocationStatus.permissionNotDetermine);
-      return false;
-    }
+      if (permission == LocationPermission.unableToDetermine) {
+        emit(LocationClosedStatus());
+        return;
+      }
 
-    if (permission == LocationPermission.denied) {
-      permission = await LocationPermmisionUseCase(locationRepo: _locationRepo)
-          .requestLocationPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await LocationPermmisionUseCase(
+          locationRepo: _locationRepo,
+        ).requestLocationPermission();
+      }
+
+      if (permission == LocationPermission.whileInUse) {
+        permission = await LocationPermmisionUseCase(
+          locationRepo: _locationRepo,
+        ).requestLocationPermission();
+      }
 
       if (permission == LocationPermission.denied ||
           permission == LocationPermission.deniedForever) {
-        emit(LocationStatus.permissionDenied);
-        return false;
+        emit(LocationPermissionDenyedStatus());
+        return;
       }
+
+      emit(LocationPermissionGrantedStatus());
+    } on Exception catch (e) {
+      emit(LocationErrorStatus(error: e.toString()));
     }
-    emit(LocationStatus.permissionGranted);
-    return true;
   }
 
-  Future<bool> openAppSettings() async {
+  Future<bool> openLocationSettings() async {
     return await _locationRepo.openLocationSettings();
   }
 
-  getCurrentLocation() async {
-    var position = await _locationRepo.getCurrentPosition() as Position;
-    return position;
+  Future<bool> openSettingsApp() async {
+    return await _locationRepo.openSettingsApp();
+  }
+
+  Future<Position?> getCurrentLocation() async {
+    try {
+      return await _locationRepo.getCurrentLocation();
+    } catch (e) {
+      emit(LocationErrorStatus(error: e.toString()));
+    }
+    return null;
+  }
+
+  Future<void> getLocationDetails() async {
+    try {
+      var position = await getCurrentLocation();
+      if (position != null) {
+        await _locationRepo.getDetailsofCurrentLocation(
+          longitude: position.longitude,
+          latitude: position.latitude,
+        );
+      }
+      emit(Locationdetails());
+    } catch (e) {
+      emit(LocationErrorStatus(error: e.toString()));
+    }
   }
 }

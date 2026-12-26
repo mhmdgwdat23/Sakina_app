@@ -30,13 +30,13 @@ class IntroView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 20),
-          Text('سكينة', style: Theme.of(context).textTheme.titleLarge),
+          Text('سكينة', style: Theme.of(context).textTheme.headlineLarge),
 
           const SizedBox(height: 15),
           Text(
             "رفيقك اليومى للصلاه والذكر والدعاء ",
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleSmall,
+            style: Theme.of(context).textTheme.titleMedium,
           ),
 
           Spacer(),
