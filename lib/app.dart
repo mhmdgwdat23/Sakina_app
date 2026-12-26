@@ -1,3 +1,4 @@
+import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/Routes/material_route.dart';
 import 'package:sakina/features/onboarding/presentation/views/intro_view.dart';
@@ -20,7 +21,16 @@ class Sakina extends StatelessWidget {
         brightness: Brightness.dark,
         scaffoldBackgroundColor: const Color(0xff121A15),
         textTheme: TextTheme(
-          titleSmall: TextStyle(color: Color(0xffB4B9B2), fontSize: 15),
+          headlineMedium: GoogleFonts.amiri(color: Colors.white, fontSize: 22),
+          titleLarge: GoogleFonts.ibmPlexSansArabic(
+            fontSize: 36,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+          titleSmall: GoogleFonts.ibmPlexSansArabic(
+            color: Color(0xffB4B9B2),
+            fontSize: 15,
+          ),
         ),
         //colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)
       ),
