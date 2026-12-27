@@ -1,10 +1,13 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/const/widgets/custom_container.dart';
-import 'package:sakina/features/Location/Data/model/location_countery_model.dart';
+//import 'package:sakina/features/Location/Data/model/location_countery_model.dart';
+import 'package:sakina/features/Location/domain/location_entites.dart';
+import 'package:sakina/features/Location/presentation/locationCubit/location_cubit.dart';
 
 class SuggestedCountryContainer extends StatefulWidget {
   const SuggestedCountryContainer({super.key, required this.suggestedList});
-  final List<CityLocatedModel> suggestedList;
+  final List<CityLocatedEntity> suggestedList;
   @override
   State<SuggestedCountryContainer> createState() =>
       _SuggestedCountryContainerState();
@@ -18,10 +21,17 @@ class _SuggestedCountryContainerState extends State<SuggestedCountryContainer> {
     return RadioGroup<int>(
       groupValue: _selectedindex,
       onChanged: (value) {
+        if (value == null) {
+          return;
+        }
+        print(value);
         setState(() {
           _selectedindex = value;
         });
+        context.read<LocationCubit>().setlocationMOdel =
+            widget.suggestedList[value];
       },
+
       child: CustomContainer(
         //padding: EdgeInsets.symmetric(vertical: 8),
         radius: 16,
@@ -53,14 +63,12 @@ class _SuggestedCountryContainerState extends State<SuggestedCountryContainer> {
                     title: Text(
                       widget.suggestedList[index].cityName!,
                       textAlign: .right,
+                      style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     subtitle: Text(
                       widget.suggestedList[index].countryName!,
                       textAlign: .right,
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Theme.of(context).textTheme.titleSmall!.color,
-                      ),
+                      style: Theme.of(context).textTheme.titleSmall,
                     ),
                   ),
                   (index != widget.suggestedList.length - 1)

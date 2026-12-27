@@ -8,15 +8,23 @@ class SearchCountryField extends StatelessWidget {
     return SizedBox(
       height: 50,
       child: TextField(
+        keyboardType: .name,
         textDirection: .rtl,
+        textAlign: .start,
+        textAlignVertical: .top,
+        textInputAction: .search,
+        cursorHeight: 16,
         decoration: InputDecoration(
-          hoverColor: Color(0xff323A33),
-          suffixIcon: Icon(Icons.search_outlined, size: 18),
-          hintStyle: TextStyle(fontFamily: "IBMARABIC", fontSize: 5),
-          hint: Text("ابحث عن مدينتك", textAlign: .right),
+          hintMaxLines: 2,
+
+          contentPadding: .symmetric(vertical: 5),
+          hintText: "ابحث عن مدينتك...",
           hintTextDirection: .rtl,
+          hintStyle: Theme.of(context).textTheme.titleSmall,
+          suffixIcon: Icon(Icons.search_outlined, size: 18),
           border: OutlineInputBorder(),
           enabledBorder: OutlineInputBorder(
+            //gapPadding: 1,
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide(color: Color(0xff323A33)),
           ),

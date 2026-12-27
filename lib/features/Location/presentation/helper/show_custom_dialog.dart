@@ -72,7 +72,7 @@ Future<void> showCustomDialogOfLocation(BuildContext context) async {
           }
           if (state is LocationPermissionGrantedStatus) {
             print("\n granded \n");
-            context.read<LocationCubit>().getLocationDetails();
+            //context.read<LocationCubit>().getLocationDetails();
             return Container();
           }
           if (state is Locationdetails) {

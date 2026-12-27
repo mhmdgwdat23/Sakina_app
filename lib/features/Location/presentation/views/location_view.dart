@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sakina/core/const/widgets/custom_button.dart';
 import 'package:sakina/features/Location/presentation/helper/show_custom_dialog.dart';
 import 'package:sakina/features/home/Presentaion/Views/home_view.dart';
-import 'package:sakina/features/onboarding/Domain/get_suggested_list.dart';
+import 'package:sakina/features/Location/domain/locationCases/get_suggested_list.dart';
 import 'package:sakina/features/Location/presentation/widgets/bar_location_view.dart';
 import 'package:sakina/features/Location/presentation/widgets/countery_search_field.dart';
 import 'package:sakina/features/Location/presentation/widgets/locatin_detect_card.dart';

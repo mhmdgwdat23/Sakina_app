@@ -3,13 +3,14 @@ import 'package:geolocator/geolocator.dart';
 import 'package:sakina/features/Location/domain/locationCases/check_permmision.dart';
 import 'package:sakina/features/Location/domain/locationCases/check_servises_enabled.dart';
 import 'package:sakina/features/Location/domain/locationCases/request_permission.dart';
+import 'package:sakina/features/Location/domain/location_entites.dart';
 import 'package:sakina/features/Location/domain/location_repo.dart';
 import 'package:sakina/features/Location/presentation/locationCubit/location_cubit_states.dart';
 
 class LocationCubit extends Cubit<LocationStatus> {
   LocationCubit({required this._locationRepo}) : super(LocationinitialStatus());
   final LocationRepo _locationRepo;
-
+  late CityLocatedEntity _locatedEntity;
   Future<void> requestLocationPermission() async {
     try {
       bool servises = await CheckServisesEnabledUseCase(
@@ -70,18 +71,24 @@ class LocationCubit extends Cubit<LocationStatus> {
     return null;
   }
 
-  Future<void> getLocationDetails() async {
-    try {
-      var position = await getCurrentLocation();
-      if (position != null) {
-        await _locationRepo.getDetailsofCurrentLocation(
-          longitude: position.longitude,
-          latitude: position.latitude,
-        );
-      }
-      emit(Locationdetails());
-    } catch (e) {
-      emit(LocationErrorStatus(error: e.toString()));
-    }
+  // Future<void> getLocationDetails() async {
+  //   try {
+  //     var position = await getCurrentLocation();
+  //     if (position != null) {
+  //       await _locationRepo.getDetailsofCurrentLocation(
+  //         longitude: position.longitude,
+  //         latitude: position.latitude,
+  //       );
+  //     }
+  //     emit(Locationdetails());
+  //   } catch (e) {
+  //     emit(LocationErrorStatus(error: e.toString()));
+  //   }
+  // }
+
+  set setlocationMOdel(CityLocatedEntity city) {
+    _locatedEntity = city;
   }
+
+  CityLocatedEntity get cityModel => _locatedEntity;
 }

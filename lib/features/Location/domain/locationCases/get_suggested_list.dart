@@ -1,8 +1,8 @@
-import 'package:sakina/features/Location/Data/model/location_countery_model.dart';
 import 'package:sakina/features/Location/Data/sugested_country_list.dart';
+import 'package:sakina/features/Location/domain/location_entites.dart';
 
 class GetSuggestedList {
-  static List<CityLocatedModel> getCityList() {
+  static List<CityLocatedEntity> getCityList() {
     return suggestedCity;
   }
 }

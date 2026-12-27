@@ -40,6 +40,7 @@ dependencies:
   geolocator: ^14.2.0
   flutter_bloc: ^9.1.4
   geocoding: ^5.1.0
+  hijri: ^3.0.1
   #google_fonts: ^9.0.0
 
 dev_dependencies:
@@ -91,7 +92,7 @@ flutter:
   #         style: italic
     - family: Amiri
       fonts:
-        - asset: assets/fonts/IBMPlexSansArabic-amiri.ttf
+        - asset: assets/fonts/AmiriQuran-Regular.ttf
   #      - asset: fonts/TrajanPro_Bold.ttf
   #        weight: 700
   #

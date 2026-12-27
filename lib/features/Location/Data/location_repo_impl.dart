@@ -1,10 +1,8 @@
-import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:sakina/features/Location/domain/location_repo.dart';
 
 class LocationRepoImpl implements LocationRepo {
-  final Geocoding _geocoding = Geocoding();
+  //final Geocoding _geocoding = Geocoding();
   @override
   Future<LocationPermission> checkPermission() async {
     return await Geolocator.checkPermission();
@@ -37,24 +35,24 @@ class LocationRepoImpl implements LocationRepo {
     return currentLocation;
   }
 
-  @override
-  getDetailsofCurrentLocation({
-    required double longitude,
-    required double latitude,
-  }) async {
-    var cityPlacemnt = await _geocoding.placemarkFromCoordinates(
-      latitude,
-      longitude,
-      locale: Locale("ar"),
-    );
-    print(cityPlacemnt[0].country);
-    print(cityPlacemnt[2].country);
-    print(cityPlacemnt[3].country);
-    print(cityPlacemnt[4].country);
-    print(cityPlacemnt[1].country);
+  // @override
+  // getDetailsofCurrentLocation({
+  //   required double longitude,
+  //   required double latitude,
+  // }) async {
+  //   var cityPlacemnt = await _geocoding.placemarkFromCoordinates(
+  //     latitude,
+  //     longitude,
+  //     locale: Locale("ar"),
+  //   );
+  //   print(cityPlacemnt[0].country);
+  //   print(cityPlacemnt[2].country);
+  //   print(cityPlacemnt[3].country);
+  //   print(cityPlacemnt[4].country);
+  //   print(cityPlacemnt[1].country);
 
-    //return CityLocatedModel.fromjsonlocation(json)
-  }
+  //   //return CityLocatedModel.fromjsonlocation(json)
+  // }
 
   // Future<bool> requestLocationPermission() async {
   //   // Check current permission status

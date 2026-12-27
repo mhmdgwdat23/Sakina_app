@@ -35,6 +35,12 @@ class AppTheme {
         fontWeight: .bold,
         fontFamily: "IBMARABIC",
       ),
+      titleLarge: TextStyle(
+        color: Colors.white,
+        fontSize: 20,
+        fontWeight: .w500,
+        fontFamily: "IBMARABIC",
+      ),
       titleSmall: TextStyle(
         color: Color(0xffB4B9B2),
         fontSize: 14,
