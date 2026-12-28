@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sakina/core/const/widgets/custom_container.dart';
+import 'package:sakina/core/const/widgets/custom_button.dart';
+// import 'package:sakina/core/const/widgets/custom_container.dart';
+import 'package:sakina/features/home/Presentaion/widgets/prayer_count_down.dart';
 
 class PrayerTimeContainerContent extends StatelessWidget {
   const new({super.key});
@@ -7,49 +9,46 @@ class PrayerTimeContainerContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      textDirection: .rtl,
       crossAxisAlignment: .start,
       children: [
-        Row(
-          mainAxisAlignment: .spaceBetween,
-          children: [
-            Text(
-              "Next Prayer",
-              style: TextStyle(color: Color(0xffC6A66B), fontSize: 14),
-            ),
-            Text("التاريخ الهجرى"),
-          ],
-        ),
-        SizedBox(height: 14),
-        Row(
-          mainAxisAlignment: .spaceBetween,
-          children: [
-            Text(
-              "Fajr",
-              style: TextStyle(color: Color(0xffFFFDF7), fontSize: 34),
-            ),
-            Text(
-              "الفجر",
-              style: TextStyle(color: Color(0xffC6A66B), fontSize: 30),
-            ),
-          ],
-        ),
-        Text(
-          "5:00 Am",
-          style: TextStyle(color: Color(0xffFFFDF7), fontSize: 16),
-        ),
-        SizedBox(height: 14),
+        Text("الصلاة القادمة", style: Theme.of(context).textTheme.bodySmall),
+        SizedBox(height: 4),
 
-        CustomContainer(
-          height: 6,
-          width: .maxFinite,
-          backcolor: Color(0xffC6A66B),
-          radius: 0,
-          child: Text(""),
+        Row(
+          //mainAxisSize: .min,
+          mainAxisAlignment: .spaceBetween,
+          children: [
+            Text("5:00 Am", style: Theme.of(context).textTheme.bodyMedium),
+
+            Text(
+              "صلاة "
+              "الفجر",
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
+          ],
         ),
-        SizedBox(height: 14),
+        SizedBox(height: 29),
+        Text(
+          "الوقت المتبقى للاذان ",
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        SizedBox(height: 4),
+
         Row(
           mainAxisAlignment: .spaceBetween,
-          children: [Text("last prayer"), Text("in 2h 5m")],
+          children: [
+            CustomButton(
+              text: "<--- جدول اليوم",
+              buttonSize: Size(107, 34),
+              onPressed: () {},
+              color: Color(0xff1B201C),
+              textStyle: Theme.of(context).textTheme.displaySmall!,
+            ),
+            PrayerCountdown(
+              nextPrayerTime: DateTime.now().add(Duration(hours: 5)),
+            ),
+          ],
         ),
       ],
     );

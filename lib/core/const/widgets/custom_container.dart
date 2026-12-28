@@ -11,10 +11,12 @@ class CustomContainer extends StatelessWidget {
     this.margin,
     this.padding,
     this.bordercolor = Colors.transparent,
+    this.image,
   });
   final double? height;
   final EdgeInsets? margin;
   final EdgeInsets? padding;
+  final DecorationImage? image;
   final double? width;
   final double radius;
   final Color? backcolor;
@@ -31,6 +33,7 @@ class CustomContainer extends StatelessWidget {
         color: backcolor,
         borderRadius: BorderRadius.circular(radius),
         border: Border.all(color: bordercolor),
+        image: image,
       ),
       child: child,
     );

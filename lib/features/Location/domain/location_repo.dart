@@ -5,8 +5,8 @@ class LocationRepo {
   openLocationSettings() {}
   openSettingsApp() {}
   getCurrentLocation() {}
-  // getDetailsofCurrentLocation({
-  //   required double longitude,
-  //   required double latitude,
-  // }) {}
+  getDetailsofCurrentLocation({
+    required double longitude,
+    required double latitude,
+  }) {}
 }

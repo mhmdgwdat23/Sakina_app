@@ -71,6 +71,7 @@ flutter:
     - assets/onBoard/Intro/
     - assets/onBoard/welcome/
     - assets/onBoard/location/
+    - assets/Home/Icons/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

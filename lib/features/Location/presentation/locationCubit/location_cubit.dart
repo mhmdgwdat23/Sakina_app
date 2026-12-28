@@ -47,8 +47,10 @@ class LocationCubit extends Cubit<LocationStatus> {
         emit(LocationPermissionDenyedStatus());
         return;
       }
-
-      emit(LocationPermissionGrantedStatus());
+      if (permission == LocationPermission.always) {
+        emit(LocationPermissionDenyedStatus());
+        return;
+      }
     } on Exception catch (e) {
       emit(LocationErrorStatus(error: e.toString()));
     }
@@ -62,13 +64,15 @@ class LocationCubit extends Cubit<LocationStatus> {
     return await _locationRepo.openSettingsApp();
   }
 
-  Future<Position?> getCurrentLocation() async {
+  getCurrentLocation() async {
     try {
-      return await _locationRepo.getCurrentLocation();
+      final position = await _locationRepo.getCurrentLocation();
+      print(position.longitude);
+      print(position.latitude);
+      emit(Locationdetails());
     } catch (e) {
       emit(LocationErrorStatus(error: e.toString()));
     }
-    return null;
   }
 
   // Future<void> getLocationDetails() async {
@@ -80,7 +84,7 @@ class LocationCubit extends Cubit<LocationStatus> {
   //         latitude: position.latitude,
   //       );
   //     }
-  //     emit(Locationdetails());
+  //
   //   } catch (e) {
   //     emit(LocationErrorStatus(error: e.toString()));
   //   }

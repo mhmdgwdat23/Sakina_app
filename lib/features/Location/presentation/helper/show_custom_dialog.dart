@@ -12,7 +12,19 @@ Future<void> showCustomDialogOfLocation(BuildContext context) async {
     context: context,
     builder: (context) {
       return BlocConsumer<LocationCubit, LocationStatus>(
-        listener: (context, state) => 0,
+        listener: (context, state) {
+          if (state is LocationPermissionGrantedStatus) {
+            print("\n granded \n");
+            context.read<LocationCubit>().getCurrentLocation();
+          }
+          if (state is Locationdetails) {
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
+            }
+            Navigator.of(context)
+                .pushNamedAndRemoveUntil(HomeView.id, (route) => false);
+          }
+        },
         builder: (context, state) {
           if (state is LocationClosedStatus) {
             return SizedBox(
@@ -70,17 +82,7 @@ Future<void> showCustomDialogOfLocation(BuildContext context) async {
               child: Dialog(alignment: .topCenter, child: Text(state.error)),
             );
           }
-          if (state is LocationPermissionGrantedStatus) {
-            print("\n granded \n");
-            //context.read<LocationCubit>().getLocationDetails();
-            return Container();
-          }
-          if (state is Locationdetails) {
-            Future.delayed(Duration(seconds: 2)).then((_) {
-              Navigator.of(context)
-                  .pushNamedAndRemoveUntil(HomeView.id, (route) => false);
-            });
-          }
+
           return Container();
         },
       );

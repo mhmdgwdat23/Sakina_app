@@ -19,7 +19,7 @@ class CustomButton extends StatelessWidget {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
         minimumSize: buttonSize,
-        elevation: 35,
+        elevation: 0,
         backgroundColor: color,
         shape: RoundedRectangleBorder(
           side: BorderSide(color: Color(0xff9BB8A0), width: 1),

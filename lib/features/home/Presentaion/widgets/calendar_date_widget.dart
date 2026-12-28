@@ -64,19 +64,55 @@ class CalendarDateWidget extends StatelessWidget {
               '${calendar.hijriDay} '
               '${hijriMonths[calendar.hijriMonth - 1]} '
               '${calendar.hijriYear} هـ';
-          print(hijriText);
-          print(gregorianText);
+
           return Row(
             mainAxisSize: .min,
             mainAxisAlignment: .spaceAround,
+            textDirection: .rtl,
             children: [
-              Text(gregorianText),
+              Row(
+                spacing: 5,
+                mainAxisSize: .min,
+                children: [
+                  Text(
+                    gregorianText,
+                    textDirection: .rtl,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  SizedBox(
+                    height: 16,
+                    width: 16,
+                    child: Image.asset(
+                      "assets/Home/Icons/milady.png",
+                      fit: .fill,
+                    ),
+                  ),
+                ],
+              ),
               CustomContainer(
                 height: 16,
                 width: 2,
                 backcolor: Color(0xff323A33),
               ),
-              Text(hijriText, style: Theme.of(context).textTheme.titleMedium),
+              Row(
+                spacing: 5,
+                mainAxisSize: .min,
+                children: [
+                  Text(
+                    hijriText,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    textDirection: .rtl,
+                  ),
+                  SizedBox(
+                    height: 16,
+                    width: 16,
+                    child: Image.asset(
+                      "assets/Home/Icons/hijriCalender.png",
+                      fit: .fill,
+                    ),
+                  ),
+                ],
+              ),
             ],
           );
         }
